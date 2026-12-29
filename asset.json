@@ -1,0 +1,23 @@
+{
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "schema": 1,
+  "name": "window-sash",
+  "title": "Window sash",
+  "description": "An adjustable wooden window sash for Blender: a frame of small panes with moulded bars, putty and pegged corners.",
+  "version": "1.0.0",
+  "type": "model",
+  "license": "CC0-1.0",
+  "repository": "https://github.com/StoryUniverseStudio/window-sash",
+  "tags": [
+    "1800s",
+    "building",
+    "glass",
+    "sash",
+    "window",
+    "wood"
+  ],
+  "thumbnail": "images/thumbnail.jpg",
+  "blender": {
+    "tested": "5.3"
+  }
+}
