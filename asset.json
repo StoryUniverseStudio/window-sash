@@ -1,23 +1,121 @@
 {
-  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.2.0/asset.schema.json",
+  "$schema": "https://raw.githubusercontent.com/StoryUniverseStudio/asset-format/v1.7.1/asset.schema.json",
   "schema": 1,
   "name": "window-sash",
   "title": "Window sash",
   "description": "An adjustable wooden window sash for Blender: a frame of small panes with moulded bars, putty and pegged corners.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "type": "model",
   "license": "CC0-1.0",
   "repository": "https://github.com/StoryUniverseStudio/window-sash",
-  "tags": [
-    "1800s",
-    "building",
-    "glass",
-    "sash",
-    "window",
-    "wood"
-  ],
+  "tags": ["1800s", "building", "glass", "sash", "window", "wood"],
   "thumbnail": "images/thumbnail.jpg",
-  "blender": {
-    "tested": "5.3"
+  "blender": {"tested": "5.3"},
+  "presets": [
+    {"id": "sash-6-panes", "name": "Sash, 6 panes", "offer": {"kind": "node_group", "name": "Window sash"}, "settings": {"Seed": 1}},
+    {
+      "id": "sash-9-panes",
+      "name": "Sash, 9 panes",
+      "offer": {"kind": "node_group", "name": "Window sash"},
+      "settings": {"Seed": 2, "Panes high": 3, "Top width": 0.045, "Bottom width": 0.032}
+    },
+    {
+      "id": "sash-4-panes",
+      "name": "Sash, 4 panes",
+      "offer": {"kind": "node_group", "name": "Window sash"},
+      "settings": {"Seed": 3, "Panes across": 2}
+    },
+    {
+      "id": "fixed-light-4-panes-in-a-row",
+      "name": "Fixed light, 4 panes in a row",
+      "offer": {"kind": "node_group", "name": "Window sash"},
+      "settings": {"Seed": 4, "Panes across": 4, "Panes high": 1, "Bottom width": 0.045, "Top width": 0.045}
+    }
+  ],
+  "interface": {
+    "offers": [
+      {
+        "name": "Window sash",
+        "kind": "node_group",
+        "file": "Window sash.blend",
+        "settings": [
+          {
+            "name": "Detail",
+            "type": "choice",
+            "default": "Hero",
+            "choices": ["Hero", "Standard", "Background"],
+            "description": "Hero for close-ups, Standard for a few metres away, Background for filling a scene"
+          },
+          {"name": "Panes across", "type": "integer", "default": 3, "min": 1, "max": 12},
+          {"name": "Panes high", "type": "integer", "default": 2, "min": 1, "max": 12},
+          {
+            "name": "Pane width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.197,
+            "min": 0.05,
+            "max": 1.2,
+            "description": "The part you can see through"
+          },
+          {
+            "name": "Pane height",
+            "type": "number",
+            "unit": "m",
+            "default": 0.248,
+            "min": 0.05,
+            "max": 2.0,
+            "description": "The part you can see through"
+          },
+          {"name": "Glass panes", "type": "boolean", "default": true},
+          {"name": "Side width", "type": "number", "unit": "m", "default": 0.045, "min": 0.02, "max": 0.2},
+          {"name": "Top width", "type": "number", "unit": "m", "default": 0.032, "min": 0.02, "max": 0.2},
+          {"name": "Bottom width", "type": "number", "unit": "m", "default": 0.07, "min": 0.02, "max": 0.3},
+          {
+            "name": "Bar width",
+            "type": "number",
+            "unit": "m",
+            "default": 0.018,
+            "min": 0.012,
+            "max": 0.06,
+            "description": "The thin bars between panes"
+          },
+          {"name": "Depth", "type": "number", "unit": "m", "default": 0.034, "min": 0.022, "max": 0.08},
+          {
+            "name": "Horns",
+            "type": "number",
+            "unit": "m",
+            "default": 0.0,
+            "min": 0.0,
+            "max": 0.2,
+            "description": "How far the sides run past the top"
+          },
+          {"name": "Pegs", "type": "boolean", "default": true, "description": "The wooden pins that hold the corners together"},
+          {"name": "Seed", "type": "integer", "default": 1, "min": 0, "max": 100000, "description": "A different sash for each number"},
+          {
+            "name": "Unevenness",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "Planed by hand"
+          },
+          {"name": "Edge wear", "type": "number", "unit": "factor", "default": 0.5, "min": 0.0, "max": 1.0},
+          {"name": "Knocks", "type": "number", "unit": "factor", "default": 0.4, "min": 0.0, "max": 1.0},
+          {
+            "name": "Dirt",
+            "type": "number",
+            "unit": "factor",
+            "default": 0.5,
+            "min": 0.0,
+            "max": 1.0,
+            "description": "In the corners of the glass and the joints"
+          }
+        ],
+        "slots": ["Wood", "End grain", "Putty", "Glass"],
+        "attributes": ["UVMap", "cavity", "grime", "wear"]
+      },
+      {"name": "Window sash", "kind": "object", "file": "Window sash.blend"}
+    ]
   }
 }

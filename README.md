@@ -13,7 +13,7 @@ An adjustable wooden window sash for Blender: a frame of small panes with moulde
 ## Quick start
 
 1. **For an adjustable one,** open `Window sash.blend`, or append the **Window sash** object to your scene. Select it and change the settings in its Geometry Nodes modifier.
-2. **For a ready-made one,** append it from the Hero, Standard or Background file.
+2. **For a common size,** use the settings under [Common sizes](#common-sizes).
 3. Give it materials. These go with it: [Aged pine](https://github.com/StoryUniverseStudio/wood-pine-aged) or [Pine wood](https://github.com/StoryUniverseStudio/wood-pine) for the wood, [Window glass](https://github.com/StoryUniverseStudio/window-glass), and [Limewash](https://github.com/StoryUniverseStudio/limewash) for the putty.
 
 Made and tested in Blender 5.3. Older versions haven't been tested.
@@ -33,7 +33,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Wood, End grain, Putty, Glass | The materials |
 | Detail | Hero, Standard or Background |
 
-## Ready-made pieces
+## Common sizes
+
+These are settings, not finished files. Each one is under `presets` in [asset.json](asset.json), so you can set the same numbers yourself, or have a finished shape made. For that you need [Asset format](https://github.com/StoryUniverseStudio/asset-format) in a folder beside this one:
+
+```
+blender -b --factory-startup --python-exit-code 1 -P ../asset-format/compile.py -- asset.json --library .. --make "sash-6-panes:Hero"
+```
 
 | Piece | For |
 |---|---|
@@ -42,13 +48,13 @@ Made and tested in Blender 5.3. Older versions haven't been tested.
 | Sash, 4 panes | Small windows |
 | Fixed light, 4 panes in a row | Over a door |
 
-Names, sizes and origins match in every file, so you can swap one level for another.
+Names, sizes and origins match at every level, so you can swap one level for another.
 
-| Level | File | Faces on Sash, 6 panes |
-|---|---|---|
-| Hero | `Window sash - Hero.blend` | 105,790 |
-| Standard | `Window sash - Standard.blend` | 2,346 |
-| Background | `Window sash - Background.blend` | 230 |
+| Level | Faces on Sash, 6 panes |
+||---|---|
+| Hero | 105,790 |
+| Standard | 2,346 |
+| Background | 230 |
 
 ![Moulded bars and wavy glass, close up](images/close-up.jpg)
 
@@ -58,13 +64,9 @@ For a complete window with its frame, see [Sash window](https://github.com/Story
 
 Its design is original, in the plain style of about 1800.
 
-## Rebuilding it
+## Changing the design
 
-The scripts that make these files are in `source`. From this folder, run:
-
-```
-blender -b --factory-startup --python-exit-code 1 -P source/build.py
-```
+You don't need any scripts to use this. The one that makes the Blender file is in [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring), with those for our other assets.
 
 Notes for AI agents are in [AGENTS.md](AGENTS.md). The version and other details are in [asset.json](asset.json), in a [format](https://github.com/StoryUniverseStudio/asset-format) that programs can read.
 
@@ -95,4 +97,5 @@ This was made with AI assistance, using **Claude Opus 5.6** by [Anthropic](https
 
 ## Versions
 
+- **1.1.0:** finished files are no longer stored here. Their settings are under `presets` in `asset.json`, and [Asset format](https://github.com/StoryUniverseStudio/asset-format) makes them. The script has moved to [Asset authoring](https://github.com/StoryUniverseStudio/asset-authoring). The adjustable file is the same
 - **1.0.0:** first version
